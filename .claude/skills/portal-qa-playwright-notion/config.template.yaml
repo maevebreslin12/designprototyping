@@ -1,0 +1,30 @@
+# Copy to qa-run.yaml and fill in. Do NOT put passwords or tokens here.
+environment:
+  base_url: https://<staging-host>/<path>      # staging only
+  production_blocklist: ["<prod-host>"]        # refuse to run against these
+  login: password            # password | code | existing-session
+  session_file: state.json   # Playwright storageState (keep out of git)
+  test_account: "<label only, e.g. QA account A>"
+viewports: [1440, 768, 390]
+scenarios:
+  source: scenarios.xlsx     # .xlsx | .csv | .json
+  sheet: "Test Cases"        # xlsx only
+  columns:                   # optional overrides; otherwise guessed from headers
+    id: "Scenario ID"
+    flow: "Feature"
+    scenario: "Scenario"
+    steps: "Steps"
+    expected: "Expected result"
+    preconditions: "Preconditions"
+  flows_order: []            # empty = order of first appearance
+side_effects_allowed:
+  edit_test_data_with_restore: false
+  sandbox_card_changes: false
+  emails_to_test_account_only: false
+  newsletter_signup: false
+notion:
+  test_cases_data_source: ""     # collection://… or empty to create
+  defects_data_source: ""
+  team_bug_data_source: ""       # optional: de-duplicate against this
+  reporter: ""
+scope: functional              # functional | functional+a11y
